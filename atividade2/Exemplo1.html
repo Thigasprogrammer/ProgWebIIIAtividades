@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabelas</title>
+</head>
+
+<body>
+    <h1>Cadastro</h1> 
+    <form> <!-- Form faz o botão reiniciar os dados -->
+        <table>
+            <tr>
+                <td>Nome</td>
+                <td><input type="text" id="user"></td>
+            </tr>
+            <tr>
+                <td>Endereço</td>
+                <td><input type="text" id="adress"></td>
+            </tr>
+            <tr>
+                <td>Telefone</td>
+                <td><input type="text" id="number"></td>
+            </tr>
+            <tr>
+                <td>E-mail</td>
+                <td> <input type="email" id="email"></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td><input type="button" onclick="lista()" value="Incluir"></td>
+            </tr>
+
+        <!--<input type="button" onclick="incluir()" value="OK">-->
+        </table>
+        <table>
+            <tr>
+                <td><input type="button" onclick="lista()" value="Incluir"></td>
+                <td><input type="button" onclick="lista()" value="Incluir"></td>
+
+            </tr>
+        </table>
+
+    </form>
+
+    <form>
+        <label>Apague os nomes. IMEDIATAMENTE.</label><br><br>
+        <input type="number" id="apagar"><br><br>
+        <input type="button" onclick="excluir()" value="APAGUE!"><br><br>
+    </form>
+    <script>
+        vetor = new Array();
+
+        function cadastro(nome, tel) { // Constructor 
+            this.nome = nome;
+            this.tel = tel;
+        }
+
+        function lista() {
+            for (x in vetor) {
+                alert("Nome: " + vetor[x].nome + " - Telefone: " + vetor[x].tel);
+            }
+        }
+
+        function incluir() {
+
+            vetor.push(new cadastro(document.getElementById('user').value, document.getElementById('telefone').value));
+        }
+
+        function excluir() {
+            vetor.splice(document.getElementById('apagar').value-1, 1);
+        }
+
+        // Adicionando
+        // incluir();
+
+        // Método = uma ação, a function
+        // Instância = o objeto, filho da classe
+    </script>
+</body>
+</html>
